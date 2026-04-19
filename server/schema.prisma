@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Organization {
+  id         String      @id @default(cuid())
+  clerkOrgId String      @unique
+  name       String
+  apiKey     String      @unique @default(cuid())
+  domains    String[]
+  stripeId   String?
+  plan       Plan        @default(FREE)
+  createdAt  DateTime    @default(now())
+  interviews Interview[]
+  digests    Digest[]
+}
+
+model Interview {
+  id        String       @id @default(cuid())
+  orgId     String
+  org       Organization @relation(fields: [orgId], references: [id])
+  sessionId String       @unique @default(cuid())
+  messages  Json
+  summary   String?
+  themes    String[]
+  sentiment String?
+  completed Boolean      @default(false)
+  createdAt DateTime     @default(now())
+}
+
+model Digest {
+  id        String       @id @default(cuid())
+  orgId     String
+  org       Organization @relation(fields: [orgId], references: [id])
+  weekOf    DateTime
+  content   String
+  topThemes Json
+  sentStats Json
+  createdAt DateTime     @default(now())
+}
+
+enum Plan {
+  FREE
+  STARTER
+  GROWTH
+}
