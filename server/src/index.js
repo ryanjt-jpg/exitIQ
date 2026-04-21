@@ -45,6 +45,13 @@ app.get("/health", (_req, res) => {
   res.json({ ok: true, uptime: process.uptime() });
 });
 
+app.get("/api/public-config", (_req, res) => {
+  res.json({
+    supabaseUrl: env.SUPABASE_URL,
+    supabaseAnonKey: env.SUPABASE_ANON_KEY
+  });
+});
+
 app.use("/api/interview", interviewRoutes);
 app.use("/api/responses", responsesRoutes);
 app.use("/api/digest", digestRoutes);

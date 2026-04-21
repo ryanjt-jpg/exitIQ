@@ -5,7 +5,7 @@ import Dashboard from "./pages/Dashboard";
 import Responses from "./pages/Responses";
 import Installs from "./pages/Installs";
 import Settings from "./pages/Settings";
-import { supabase } from "./lib/supabase";
+import { getSupabase } from "./lib/supabase";
 
 const tabs = ["dashboard", "responses", "installs", "settings"];
 
@@ -20,6 +20,8 @@ function App() {
   useEffect(() => {
     async function bootstrap() {
       try {
+        const supabase = await getSupabase();
+
         const {
           data: { session }
         } = await supabase.auth.getSession();
