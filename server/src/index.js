@@ -83,6 +83,11 @@ app.use((err, _req, res, _next) => {
 });
 
 const port = Number(process.env.PORT || env.PORT || 3001);
-app.listen(port, () => {
-  console.log(`API listening on http://localhost:${port}`);
+const host = process.env.HOST || "0.0.0.0";
+const server = app.listen(port, host, () => {
+  console.log(`API listening on http://${host}:${port}`);
+});
+
+process.on("SIGTERM", () => {
+  server.close(() => process.exit(0));
 });

@@ -26,4 +26,4 @@ COPY --from=builder /app/apps/web/dist ./apps/web/dist
 COPY --from=builder /app/apps/widget/dist ./apps/widget/dist
 
 EXPOSE 3001
-CMD ["npm", "run", "start", "--workspace", "@exitiq/server"]
+CMD ["node", "server/src/index.js"]
